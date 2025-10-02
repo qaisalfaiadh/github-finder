@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Finder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-user"></i> <!-- Replaced GitHub logo -->
+                <span>GitHub Finder </span>
+            </a>
+            <form id="search-form">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search for a user..." id="search-input" />
+            </form>
+            <!-- <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div> -->
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="loader-container" id="loader">
+            <div class="loader"></div>
+        </div>
+
+        <div class="error-container" id="error-message"></div>
+
+        <main class="main-content" id="main-content">
+            <aside class="user-profile" id="user-profile"></aside>
+            <section class="repos-container">
+                <h2 class="section-title">Popular Repositories</h2>
+                <div class="repos" id="repos"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

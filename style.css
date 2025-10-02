@@ -1,0 +1,367 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* ===================== GLOBAL & SETUP ===================== */
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --border-color: #30363d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --accent-color: #58a6ff;
+  --success-color: #238636;
+  --font-family: "Poppins", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--accent-color);
+}
+
+/* ===================== NAVIGATION ===================== */
+nav {
+  background: var(--bg-secondary);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.logo .fa-github {
+  font-size: 2.25rem;
+}
+
+#search-form {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+}
+
+#search-input {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px 15px 10px 40px;
+  color: var(--text-primary);
+  width: 100%;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+#search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+#search-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+/* ===================== UI STATES (LOADER & ERROR) ===================== */
+.loader-container,
+.error-container {
+  display: none; /* Hidden by default */
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.loader {
+  border: 5px solid var(--border-color);
+  border-top: 5px solid var(--accent-color);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-container {
+  color: #f85149;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.main-content {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem 0;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.main-content.hidden {
+  display: none;
+}
+
+/* USER PROFILE (ASIDE) */
+.user-profile {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.user-profile h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.user-profile .username {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.user-profile .bio {
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.user-stats,
+.user-info {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+.user-stats {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.user-stats a {
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.user-stats a:hover {
+  color: var(--accent-color);
+}
+
+.user-stats .fa-solid {
+  color: var(--text-secondary);
+  margin-right: 0.3rem;
+}
+
+.user-stats strong {
+  font-weight: 600;
+}
+
+.user-info li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.user-info .fa-solid,
+.user-info .fa-brands {
+  width: 16px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* REPOSITORIES */
+.repos-container {
+  width: 100%;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.repo-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.repo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.repo-header {
+  margin-bottom: 0.5rem;
+}
+
+.repo-header a {
+  font-weight: 600;
+  font-size: 1.1rem;
+  word-break: break-all;
+}
+
+.repo-header .visibility {
+  font-size: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 2em;
+  padding: 0.1em 0.6em;
+  margin-left: 0.5rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.repo-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.repo-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.repo-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.language-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #f1e05a; /* Default color */
+}
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+@media (max-width: 992px) {
+  .main-content {
+    flex-direction: column;
+  }
+  .user-profile {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .user-avatar {
+    width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .user-stats {
+    justify-content: center;
+  }
+  .user-info li {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo span {
+    display: none; /* Hide text on small screens */
+  }
+  #search-form {
+    max-width: 250px;
+  }
+}
+
+
+
+/* this will be used in final lecture of this project  */
+
+/*
+
+ const colors = {
+      JavaScript: "#f1e05a",
+      HTML: "#e34c26",
+      CSS: "#563d7c",
+      Python: "#3572A5",
+      Java: "#b07219",
+      TypeScript: "#2b7489",
+      "C++": "#f34b7d",
+      Ruby: "#701516",
+      PHP: "#4F5D95",
+      Go: "#00ADD8",
+    };
+    return colors[language] || "#cccccc"; // default gray if not found
+
+    */
